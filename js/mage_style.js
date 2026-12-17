@@ -346,7 +346,7 @@
             var unitPrice = parseFloat($(this).attr('data-price')) || 0;
             $rows.append(
                 '<div class="mage_offline_summary_row">' +
-                    '<span>' + title + ' x ' + qty + '</span>' +
+                    '<span>' + wbbmEscHtml(title) + ' x ' + qty + '</span>' +
                     '<span>' + wbbm_woo_price_format(unitPrice * qty) + '</span>' +
                 '</div>'
             );
@@ -840,7 +840,8 @@
                 let passenger_info_form = $('.mage_hidden_customer_info_form').html();
                 $('div.entire').html(passenger_info_form);
                 let passenger_info_user_type = $('div.entire .mage_form_list input[name="wbbm_user_type[]"]');
-                $('div.entire .mage_form_list .mage_form_list_title h4').html(passenger_info_title);
+                // data-ticket-title can also come from post content: plain text only.
+                $('div.entire .mage_form_list .mage_form_list_title h4').text(passenger_info_title || '');
                 $(passenger_info_user_type).val('entire');
                 $('div.entire .mage_form_list').show();
                 $('div.entire').show();
@@ -992,7 +993,7 @@
                     if (currentFormLength < ticketQTy) {
                         let mageTicketTitle = $(this).attr('data-ticket-title');
                         for (let i = currentFormLength; i < ticketQTy; i++) {
-                            target.find('.mage_hidden_customer_info_form h4').html(mageTicketTitle + (i + 1));
+                            target.find('.mage_hidden_customer_info_form h4').text((mageTicketTitle || '') + (i + 1));
                             target.find('.mage_hidden_customer_info_form input[name="wbbm_user_type[]"]').val(mageTicketType);
                             let mageFormInfo = target.find('.mage_hidden_customer_info_form').html();
                             currentTarget.append(mageFormInfo).slideDown('fast').find('.mage_form_list').slideDown(500);
