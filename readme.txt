@@ -4,7 +4,7 @@ Tags: Bus Booking Manager, bus ticket booking for wordpress
 Requires at least: 4.5
 Stable tag: 5.0.5
 Version: 5.0.4
-Tested up to: 6.9
+Tested up to: 7.2
 WC requires at least: 3.0
 WC tested up to: 10.0
 Requires PHP: 7.4
